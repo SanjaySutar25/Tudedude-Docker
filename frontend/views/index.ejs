@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Registration</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <div class="bg-shapes">
+      <div class="shape shape-1"></div>
+      <div class="shape shape-2"></div>
+      <div class="shape shape-3"></div>
+    </div>
+
+    <div class="container">
+      <header class="header">
+        <div class="badge">Node.js + Flask</div>
+        <h1>Student Registration</h1>
+        <p class="subtitle">
+          Express frontend communicating with Flask backend
+        </p>
+      </header>
+
+      <main class="main-grid">
+        <!-- Form Card -->
+        <div class="card form-card">
+          <div class="card-label">01 — REGISTRATION FORM</div>
+          <form action="/submit" method="POST" class="form" id="regForm">
+            <div class="form-row">
+              <div class="field">
+                <label for="first_name">First Name</label>
+                <input
+                  type="text"
+                  id="first_name"
+                  name="first_name"
+                  placeholder="Jane"
+                  value="<%= formData ? formData.first_name || '' : '' %>"
+                  required
+                />
+              </div>
+              <div class="field">
+                <label for="last_name">Last Name</label>
+                <input
+                  type="text"
+                  id="last_name"
+                  name="last_name"
+                  placeholder="Doe"
+                  value="<%= formData ? formData.last_name || '' : '' %>"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="email">Email Address</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="jane.doe@university.edu"
+                value="<%= formData ? formData.email || '' : '' %>"
+                required
+              />
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="age">Age</label>
+                <input
+                  type="number"
+                  id="age"
+                  name="age"
+                  placeholder="21"
+                  min="16"
+                  max="100"
+                  value="<%= formData ? formData.age || '' : '' %>"
+                  required
+                />
+              </div>
+              <div class="field">
+                <label for="gpa">GPA</label>
+                <input
+                  type="number"
+                  id="gpa"
+                  name="gpa"
+                  placeholder="3.8"
+                  min="0"
+                  max="4"
+                  step="0.01"
+                  value="<%= formData ? formData.gpa || '' : '' %>"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="department">Department</label>
+              <select id="department" name="department" required>
+                <option value="" disabled <%= !formData || !formData.department ? 'selected' : '' %>>Select department</option>
+                <option value="Computer Science" <%= formData && formData.department === 'Computer Science' ? 'selected' : '' %>>Computer Science</option>
+                <option value="Engineering" <%= formData && formData.department === 'Engineering' ? 'selected' : '' %>>Engineering</option>
+                <option value="Mathematics" <%= formData && formData.department === 'Mathematics' ? 'selected' : '' %>>Mathematics</option>
+                <option value="Physics" <%= formData && formData.department === 'Physics' ? 'selected' : '' %>>Physics</option>
+                <option value="Business" <%= formData && formData.department === 'Business' ? 'selected' : '' %>>Business</option>
+                <option value="Arts" <%= formData && formData.department === 'Arts' ? 'selected' : '' %>>Arts & Humanities</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="year">Year of Study</label>
+              <select id="year" name="year" required>
+                <option value="" disabled <%= !formData || !formData.year ? 'selected' : '' %>>Select year</option>
+                <option value="1" <%= formData && formData.year === '1' ? 'selected' : '' %>>1st Year</option>
+                <option value="2" <%= formData && formData.year === '2' ? 'selected' : '' %>>2nd Year</option>
+                <option value="3" <%= formData && formData.year === '3' ? 'selected' : '' %>>3rd Year</option>
+                <option value="4" <%= formData && formData.year === '4' ? 'selected' : '' %>>4th Year</option>
+                <option value="5" <%= formData && formData.year === '5' ? 'selected' : '' %>>5th Year (Masters)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="bio">Short Bio</label>
+              <textarea
+                id="bio"
+                name="bio"
+                placeholder="Tell us a bit about yourself and your academic interests..."
+                rows="3"
+              ><%= formData ? formData.bio || '' : '' %></textarea>
+            </div>
+
+            <button type="submit" class="btn-submit">
+              <span>Submit to Flask Backend</span>
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </button>
+          </form>
+        </div>
+
+        <!-- Result / Info Panel -->
+        <div class="side-panel">
+          <% if (error) { %>
+          <div class="card result-card error-card">
+            <div class="card-label">ERROR</div>
+            <div class="error-icon">✕</div>
+            <h3>Request Failed</h3>
+            <p class="error-msg"><%= error %></p>
+            <p class="hint">Make sure the Flask backend is running.</p>
+          </div>
+          <% } else if (result) { %>
+          <div class="card result-card success-card">
+            <div class="card-label">02 — FLASK RESPONSE</div>
+            <div class="success-icon">✓</div>
+            <h3>Registered Successfully</h3>
+
+            <div class="result-grid">
+              <div class="result-item">
+                <span class="result-key">Full Name</span>
+                <span class="result-val"><%= result.student.full_name %></span>
+              </div>
+              <div class="result-item">
+                <span class="result-key">Email</span>
+                <span class="result-val"><%= result.student.email %></span>
+              </div>
+              <div class="result-item">
+                <span class="result-key">Department</span>
+                <span class="result-val"
+                  ><%= result.student.department %></span
+                >
+              </div>
+              <div class="result-item">
+                <span class="result-key">Year</span>
+                <span class="result-val"
+                  >Year <%= result.student.year %></span
+                >
+              </div>
+              <div class="result-item">
+                <span class="result-key">GPA</span>
+                <span class="result-val"><%= result.student.gpa %></span>
+              </div>
+              <div class="result-item">
+                <span class="result-key">Age</span>
+                <span class="result-val"><%= result.student.age %></span>
+              </div>
+              <div class="result-item full-width">
+                <span class="result-key">Status</span>
+                <span class="result-val status-badge"
+                  ><%= result.student.status %></span
+                >
+              </div>
+              <div class="result-item full-width">
+                <span class="result-key">Message</span>
+                <span class="result-val"><%= result.message %></span>
+              </div>
+            </div>
+
+            <div class="meta-info">
+              <span>Processed by Flask <%= result.processed_by %></span>
+              <span><%= result.timestamp %></span>
+            </div>
+          </div>
+          <% } else { %>
+          <div class="card info-card">
+            <div class="card-label">02 — ARCHITECTURE</div>
+            <div class="arch-diagram">
+              <div class="arch-node frontend-node">
+                <div class="node-icon">⬡</div>
+                <div class="node-name">Node.js</div>
+                <div class="node-desc">Express Frontend</div>
+                <div class="node-port">:3000</div>
+              </div>
+              <div class="arch-arrow">
+                <div class="arrow-line"></div>
+                <div class="arrow-label">HTTP POST /process</div>
+                <div class="arrow-label return">JSON Response</div>
+              </div>
+              <div class="arch-node backend-node">
+                <div class="node-icon">🐍</div>
+                <div class="node-name">Flask</div>
+                <div class="node-desc">Python Backend</div>
+                <div class="node-port">:5000</div>
+              </div>
+            </div>
+
+            <div class="tech-stack">
+              <div class="tech-item">
+                <span class="tech-dot green"></span>Docker Compose Network
+              </div>
+              <div class="tech-item">
+                <span class="tech-dot blue"></span>EJS Templating Engine
+              </div>
+              <div class="tech-item">
+                <span class="tech-dot orange"></span>Axios HTTP Client
+              </div>
+              <div class="tech-item">
+                <span class="tech-dot purple"></span>Flask REST API
+              </div>
+            </div>
+          </div>
+          <% } %>
+
+          <div class="card docker-card">
+            <div class="card-label">03 — DOCKER SERVICES</div>
+            <div class="service-list">
+              <div class="service">
+                <div class="service-status"></div>
+                <div class="service-info">
+                  <span class="service-name">frontend</span>
+                  <span class="service-detail">node:18-alpine · port 3000</span>
+                </div>
+              </div>
+              <div class="service">
+                <div class="service-status"></div>
+                <div class="service-info">
+                  <span class="service-name">backend</span>
+                  <span class="service-detail"
+                    >python:3.11-slim · port 5000</span
+                  >
+                </div>
+              </div>
+            </div>
+            <div class="network-badge">app-network (bridge)</div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script>
+      const form = document.getElementById("regForm");
+      const btn = form.querySelector(".btn-submit");
+      form.addEventListener("submit", () => {
+        btn.classList.add("loading");
+        btn.querySelector("span").textContent = "Sending to Flask...";
+      });
+    </script>
+  </body>
+</html>
